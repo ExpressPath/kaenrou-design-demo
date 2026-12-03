@@ -436,6 +436,23 @@ footer strong{color:var(--gold)}
   .np,.np.open{clip-path:none;transition:none}
   .np *,.np.open *{transition:none!important}
 }
+
+/* phones: one steady rhythm between blocks; no block reserves more height than it fills */
+@media (max-width:760px){
+  .tate-stick{min-height:0;padding-block:2.4rem 2.2rem}
+  .tate-grid{gap:1.8rem}
+  .tate-text{height:max-content;max-height:min(54svh,27rem)}
+  .tate-side{gap:1.2rem}
+  #lunch .pin-stick,#menu .pin-stick{padding:2.6rem 0}
+  .facts-head{padding-block:2.6rem .9rem}
+  .fx{padding-block:2rem}
+  .fx .wrap{gap:1.1rem}
+  .fx-n{margin-bottom:.6rem}
+  .fs-t{margin-top:.7rem}
+  .dishes,.voices,.access,.faq-sec,.sources{padding-block:2.6rem}
+  .dgrid,.vgrid{margin-top:1.2rem}
+  .extph,.access-grid,.faq{margin-top:1.1rem}
+}
 </style>
 </head>
 <body>
@@ -1326,7 +1343,7 @@ footer strong{color:var(--gold)}
   if (useGsap){
     G.registerPlugin(ST);
     ST.config({ignoreMobileResize: true});
-    var MOB = window.matchMedia("(max-width:760px)").matches, KX = MOB ? .3 : 1, KY = MOB ? .65 : 1;
+    var MOB = window.matchMedia("(max-width:760px)").matches, KX = MOB ? .3 : 1, KY = MOB ? .4 : 1;
     if (SP) G.registerPlugin(SP);
     if (window.Lenis){
       lenis = new Lenis({lerp: .14, wheelMultiplier: 1, smoothWheel: true});
@@ -1380,7 +1397,7 @@ footer strong{color:var(--gold)}
     }
     function assemble(sel, o){
       [].slice.call(document.querySelectorAll(sel)).forEach(function(el, i){
-        var s = i % 2 ? 1 : -1, k = 1 + (i % 3) * .35;
+        var s = i % 2 ? 1 : -1, k = MOB ? 1 : 1 + (i % 3) * .35; // phones: neighbours arrive together, so no empty cell is left next to a photo
         // starts once the element is well inside the screen and settles just above the middle; it turns opaque first, so the movement itself is seen
         oneWay(el, .86, .43, G.timeline({paused: true})
           .fromTo(el, {y: (o.y || 120) * k * KY, x: (o.x || 0) * s * k * KX, scale: MOB ? 1 - (1 - (o.s || .95)) * .6 : (o.s || .95)}, {y: 0, x: 0, scale: 1, ease: "sine.inOut", duration: 1}, 0)
@@ -1395,6 +1412,8 @@ footer strong{color:var(--gold)}
     assemble(".map", {y: 110, s: .9});
     assemble(".info > div", {y: 40, x: 30});
     assemble(".btnrow", {y: 40});
+    // what stands under a heading waits for the heading, otherwise a hole shows where the heading is still to come
+    if (MOB) assemble(".lead, #lStage, #mView", {y: 40, s: 1});
     assemble(".faq details", {y: 40});
     assemble(".srcgrid li", {y: 60});
     assemble(".access .eyebrow, .faq-sec .eyebrow, .voices .eyebrow, .sources .eyebrow, .dishes .eyebrow", {y: 30});
