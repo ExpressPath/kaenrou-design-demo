@@ -6,6 +6,7 @@
 <meta name="robots" content="noindex,nofollow,noarchive,noimageindex">
 <title>台湾料理 嘉宴楼（所沢・若狭）| 非公式デザイン提案</title>
 <meta name="description" content="所沢市若狭の台湾料理店「嘉宴楼」を題材にした、非公式のデザイン提案（デモ）です。店舗とは関係ありません。掲載情報と写真は、公開されているグルメサイトの投稿から集めたものです。">
+<meta name="theme-color" content="#2b0f26">
 <link rel="preload" as="image" href="img/exterior-hero.webp" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -36,12 +37,13 @@
   color-scheme:light;
 }
 *{box-sizing:border-box}
-html{background:var(--cream);scroll-behavior:smooth;scroll-padding-top:64px;-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
+html{background:#2b0f26;scroll-behavior:smooth;scroll-padding-top:64px;-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
 html.lenis,html.lenis body{height:auto}
 .lenis.lenis-smooth{scroll-behavior:auto!important}
 .lenis.lenis-stopped{overflow:hidden}
 /* sideways offsets are clipped per section: overflow on html/body would stop position:sticky from pinning */
-body{margin:0;background:var(--cream);color:var(--ink);font-family:var(--f-body);font-size:17px;line-height:1.7;-webkit-font-smoothing:antialiased}
+body{margin:0;background:#2b0f26;color:var(--ink);font-family:var(--f-body);font-size:17px;line-height:1.7;-webkit-font-smoothing:antialiased}
+main{background:var(--cream)}
 h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0}
 a{color:var(--red)}
 img{display:block;max-width:100%}
@@ -72,7 +74,7 @@ figure.arrive figcaption{animation:arriveCap .5s .45s both}
 @media (prefers-reduced-motion:reduce){figure.arrive img,figure.arrive figcaption{animation:none}}
 
 /* demo notice + nav */
-.demo-strip{background:var(--ink);color:var(--gold);font-size:.72rem;letter-spacing:.06em;text-align:center;padding:.4rem 16px;line-height:1.5}
+.demo-strip{position:relative;z-index:24;color:#f3cf7c;text-shadow:0 1px 8px rgba(0,0,0,.55);font-size:.72rem;letter-spacing:.06em;text-align:center;padding:.4rem 16px;line-height:1.5}
 .gnav{position:sticky;top:env(safe-area-inset-top,0px);z-index:25;background:rgba(251,244,230,.86);backdrop-filter:saturate(180%) blur(18px);-webkit-backdrop-filter:saturate(180%) blur(18px);border-bottom:1px solid rgba(28,18,16,.1)}
 .gnav::after{content:"";position:absolute;left:0;bottom:-1px;height:2px;width:calc(var(--prog,0)*100%);background:var(--red)}
 .gnav .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;height:52px;max-width:none;padding-inline:max(clamp(16px,3vw,44px),env(safe-area-inset-left)) max(clamp(16px,3vw,44px),env(safe-area-inset-right))}
@@ -86,22 +88,36 @@ figure.arrive figcaption{animation:arriveCap .5s .45s both}
 @media (hover:hover){.burger:hover span{width:28px}}
 @media (max-width:360px){.gact .pn{display:none}}
 @media (max-width:480px){.logo small{display:none}}
+/* while the hero is behind it, the bar is part of the photo: no plate of its own, light text; once the page moves it gets a dark glass so the text below does not show through */
+.gnav,.gnav .logo,.gnav .logo small{transition:background-color .35s,color .35s,border-color .35s}
+.burger span{transition:width .4s cubic-bezier(.22,.61,.36,1),background-color .35s}
+.gnav.over{background:transparent;border-color:transparent;backdrop-filter:none;-webkit-backdrop-filter:none}
+.gnav.over.moved{background:rgba(24,10,10,.55);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.gnav.over .logo{color:var(--cream)}
+.gnav.over .logo small{color:rgba(251,244,230,.8)}
+.gnav.over .burger span{background:var(--cream)}
 
 /* ===== scene 1: hero. Full-bleed from the very first screen. It plays by itself: the photos slide sideways every few seconds; swipe, arrows and bars also work, and the page scrolls normally ===== */
-.hero{position:relative;background:#120a0c}
-.hero-stick{position:relative;height:calc(100vh - var(--ho,86px));height:calc(100svh - var(--ho,86px));min-height:500px;overflow:hidden;touch-action:pan-y;-webkit-user-select:none;user-select:none;color:var(--cream);--lit:0}
+/* the photo starts at the very top of the page (under the notice and the bar) and runs on under the browser's toolbar; --un is the part below the toolbar line, kept free of text */
+.hero{--un:0px;position:relative;background:#120a0c;margin-top:calc(-1*var(--ho,86px))}
+@supports (height:100lvh){.hero{--un:calc(100lvh - 100svh)}}
+@supports (-webkit-touch-callout:none){@media (orientation:portrait) and (max-width:760px){.hero{--un:max(100lvh - 100svh,112px)}}}
+.hero-tint{position:absolute;left:0;right:0;z-index:1;pointer-events:none;background:currentColor;color:#2b0f26}
+.hero-tint.a{top:0;height:calc(var(--ho,86px)*2.1);-webkit-mask-image:linear-gradient(#000 0,rgba(0,0,0,.86) 34%,rgba(0,0,0,.5) 62%,transparent);mask-image:linear-gradient(#000 0,rgba(0,0,0,.86) 34%,rgba(0,0,0,.5) 62%,transparent)}
+.hero-tint.b{bottom:0;height:calc(52svh + var(--un));-webkit-mask-image:linear-gradient(transparent,rgba(0,0,0,.62) 38%,rgba(0,0,0,.9) calc(100% - var(--un) - 60px),#000 calc(100% - var(--un)*.45));mask-image:linear-gradient(transparent,rgba(0,0,0,.62) 38%,rgba(0,0,0,.9) calc(100% - var(--un) - 60px),#000 calc(100% - var(--un)*.45))}
+.hero-stick{position:relative;height:100vh;height:calc(100svh + var(--un));min-height:560px;overflow:hidden;touch-action:pan-y;-webkit-user-select:none;user-select:none;color:var(--cream);--lit:0}
 .hslide{position:absolute;inset:0;overflow:hidden;background:#120a0c;will-change:transform}
 .hslide:not(.s0){transform:translateX(100%)}
 .hslide img{pointer-events:none}
 .hslide img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;will-change:transform}
 .hslide.s0 img.main{filter:brightness(calc(.55 + .45*var(--lit))) saturate(calc(.6 + .45*var(--lit)));object-position:50% 40%}
 .hslide .blur{display:none}
-.hero-scrim{position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(10,4,4,.4) 0%,rgba(10,4,4,0) 24%,rgba(10,4,4,0) 36%,rgba(10,4,4,.86) 100%);pointer-events:none}
-.hero-chip{position:absolute;z-index:3;left:max(16px,env(safe-area-inset-left));top:16px;display:inline-flex;align-items:center;gap:.55rem;font:700 .8rem/1.3 var(--f-body);padding:.42rem .95rem;border-radius:99px;background:rgba(20,10,8,.66);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:#fff;opacity:0;max-width:calc(100vw - 32px)}
+.hero-scrim{position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(10,4,4,0) 46%,rgba(10,4,4,.46) 100%);pointer-events:none}
+.hero-chip{position:absolute;z-index:3;left:max(16px,env(safe-area-inset-left));top:calc(var(--ho,86px) + 16px);display:inline-flex;align-items:center;gap:.55rem;font:700 .8rem/1.3 var(--f-body);padding:.42rem .95rem;border-radius:99px;background:rgba(20,10,8,.66);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:#fff;opacity:0;max-width:calc(100vw - 32px)}
 .hero-chip i{width:.6rem;height:.6rem;border-radius:50%;background:var(--ok);flex:none}
 .hero-chip.off i{background:#ff6b5e}
-.hero-credit{position:absolute;right:max(16px,env(safe-area-inset-right));top:18px;z-index:3;text-align:right}
-.hero-txt{position:absolute;left:0;right:0;bottom:0;z-index:2;max-width:1080px;margin-inline:auto;padding:0 max(16px,env(safe-area-inset-right)) clamp(40px,9svh,84px) max(16px,env(safe-area-inset-left));text-shadow:0 2px 24px rgba(0,0,0,.55);opacity:0;pointer-events:none}
+.hero-credit{position:absolute;right:max(16px,env(safe-area-inset-right));top:calc(var(--ho,86px) + 18px);z-index:3;text-align:right}
+.hero-txt{position:absolute;left:0;right:0;bottom:var(--un);z-index:2;max-width:1080px;margin-inline:auto;padding:0 max(16px,env(safe-area-inset-right)) clamp(40px,9svh,84px) max(16px,env(safe-area-inset-left));text-shadow:0 2px 24px rgba(0,0,0,.55);opacity:0;pointer-events:none}
 .hero-txt.on{pointer-events:auto}
 .hk{font-size:.82rem;letter-spacing:.2em;color:var(--gold);font-weight:700}
 .ht{font-family:var(--f-serif);font-weight:900;font-size:clamp(2.6rem,8vw,6rem);line-height:1.08;letter-spacing:.04em;margin:.15rem 0 .5rem}
@@ -116,7 +132,7 @@ figure.arrive figcaption{animation:arriveCap .5s .45s both}
 .hc-badge::before{content:"";width:.55em;height:.55em;border-radius:50%;background:#fff}
 .hc-badge.off{background:rgba(179,38,30,.95)}
 .hc-s{font-size:clamp(.95rem,2vw,1.2rem);font-weight:700;color:rgba(251,244,230,.96);margin-top:.35rem}
-.hero-prog{position:absolute;z-index:4;left:max(16px,env(safe-area-inset-left));right:max(16px,env(safe-area-inset-right));bottom:calc(6px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;gap:6px}
+.hero-prog{position:absolute;z-index:4;left:max(16px,env(safe-area-inset-left));right:max(16px,env(safe-area-inset-right));bottom:calc(var(--un) + 6px);display:flex;align-items:center;gap:6px}
 .hero-prog button{appearance:none;border:0;background:none;color:#fff;padding:0;margin:0;cursor:pointer}
 .hero-prog .seg-b{flex:1;height:40px;display:flex;align-items:center}
 .hero-prog .seg-b i{flex:1;height:3px;background:rgba(255,255,255,.32);border-radius:3px;overflow:hidden}
@@ -131,21 +147,22 @@ figure.arrive figcaption{animation:arriveCap .5s .45s both}
 .hero-arr svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 .hero-arr.prev{left:20px}.hero-arr.next{right:20px}
 .hero-prog button:focus-visible,.hero-arr:focus-visible{outline:2px solid var(--gold);outline-offset:2px;border-radius:8px}
-.hero-hint{z-index:3;position:absolute;right:max(16px,env(safe-area-inset-right));bottom:calc(54px + env(safe-area-inset-bottom,0px));font-size:.72rem;letter-spacing:.14em;color:rgba(251,244,230,.85);display:flex;align-items:center;gap:.6rem;pointer-events:none;white-space:nowrap}
+.hero-hint{z-index:3;position:absolute;right:max(16px,env(safe-area-inset-right));bottom:calc(var(--un) + 54px);font-size:.72rem;letter-spacing:.14em;color:rgba(251,244,230,.85);display:flex;align-items:center;gap:.6rem;pointer-events:none;white-space:nowrap}
 .hero-hint i{width:1px;height:22px;background:linear-gradient(rgba(251,244,230,.9),transparent);animation:drip 1.8s ease-in-out infinite}
 @keyframes drip{0%{transform:scaleY(.2);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(.2);transform-origin:bottom}}
 @media (max-width:760px){
   .hero-txt{padding-bottom:72px}
-  .hero-credit{top:56px}
+  .hero{--ho:118px}
+  .hero-credit{top:calc(var(--ho) + 56px)}
   .hero-arr{display:none}
   .ht{font-size:clamp(2.3rem,10.5vw,3.3rem)}
   .t0 .ht{font-size:clamp(3rem,15vw,4.4rem)}
   .hd{font-size:1rem}
-  .hero-prog{bottom:calc(14px + env(safe-area-inset-bottom,0px))}
+  .hero-prog{bottom:calc(var(--un) + 14px)}
   .hero-hint{display:none}
   /* the storefront photo is shown whole (sign included) on a soft blurred copy of itself, instead of being cropped */
   .hslide.s0 .blur{display:block;position:absolute;inset:-6%;width:112%;height:112%;object-fit:cover;filter:blur(24px) brightness(.45)}
-  .hslide.s0 img.main{position:absolute;inset:auto;left:0;top:clamp(1rem,8svh,4.2rem);width:100%;height:auto;aspect-ratio:1024/576;object-fit:cover}
+  .hslide.s0 img.main{position:absolute;inset:auto;left:0;top:calc(var(--ho) + clamp(1rem,10.5svh,84px));width:100%;height:auto;aspect-ratio:1024/576;object-fit:cover}
 }
 @media (prefers-reduced-motion:reduce){.hero-hint{display:none}}
 
@@ -422,7 +439,7 @@ footer strong{color:var(--gold)}
 
 <div class="demo-strip">非公式のデザイン提案（デモ）です。店舗とは関係ありません。情報と写真は、公開されているグルメサイトの投稿から集めたものです。</div>
 
-<header class="gnav" id="gnav">
+<header class="gnav over" id="gnav">
   <div class="wrap">
     <a class="logo" href="#top">嘉宴楼<small>KAENROU</small></a>
     <div class="gact">
@@ -443,7 +460,7 @@ footer strong{color:var(--gold)}
       <div class="hslide"><img class="main" src="data:image/webp;base64,UklGRtQCAABXRUJQVlA4WAoAAAAgAAAAFwAAEQAASUNDUMgBAAAAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADZWUDgg5gAAANAFAJ0BKhgAEgA+0VymTqglIyIoCqkAGglqAJ0zHIARCAAysTf9eDP5pA+C0YpRzWZxg9N2t7AA/tt1wM0QZpTbs1+0FrjrBF7OvPmYVqJcD/VPGn12QHsjLSxhVfYP4AAQPERwBsiu/VAqRSmfEDx7eQ52rbWozpih+H7SWJjUUr+1Vo6/OW3RactbE8uOIO9/CBm2T7XeXimGz97wrwQb2u0ciSRZpB/kIU3RvWUY+sHBH4rBSxCQYJ90IqzaQeoP5/Y8h2MVyhkcsWyjwpJgcFz7Hm/fDWi4HvoDO4sxNlsggAAA" data-src="img/ebi-chili.webp" decoding="async" alt="" style="object-position:50% 50%"></div>
       <div class="hslide"><img class="main" src="data:image/webp;base64,UklGRtgCAABXRUJQVlA4WAoAAAAgAAAAFwAAEQAASUNDUMgBAAAAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADZWUDgg6gAAAHAGAJ0BKhgAEgA+0WCoT6glI6IoCAEAGglmAJ0y1T4V/+XYIwQLemYIid2XZwhhO2MYWm8DHsAkl5DtQAD+6fNw2mPowYlGVR1xCdVJ4B2uFZbGM4E5CAiR0U0NsjRJJY8K7xZuwWJiu69wVCGDApYhgwARvKb/DuiWEBObFxhFh6nhF23zvQxsbZX2aDlkDP1ts631Huh/Gj0P/Z73wXo86Cj7kwwfsD8JNF9SqxAfSyVGXquCDt1tyd/3qddvAzsb0S1f6KVegX16F9gMmwj23BB1Oz5EE8O923EZIVYzqEsDuxxbkg1AAA==" data-src="img/seafood-lettuce-rice.webp" decoding="async" alt="" style="object-position:50% 50%"></div>
       <div class="hslide"><img class="main" src="data:image/webp;base64,UklGRqgCAABXRUJQVlA4WAoAAAAgAAAAFwAADQAASUNDUMgBAAAAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADZWUDggugAAANAEAJ0BKhgADgA+0VSjS6gkoyGwCAEAGglsAJ0ygCW+FvTHIGylat/XuBvRUzgAAP7chEiPoeG6RCaGeZpo614oL9QCWJG/uw1H3u7tm7/cwqH1QDarQ3J7z1rzhv0uaNXzRCEavRqk6njIk7nPqeEtHzywaOqsCLqfjgWEwUciYD35CTkmcIPlWwbkTmGleRESOt3+fSiZm2cNm6PkUaSv1lAATGJYKj8m62X5kld3SCZttqS+fAAAAA==" data-src="img/mapo-tofu.webp" decoding="async" alt="" style="object-position:50% 50%"></div>
-      <div class="hero-scrim"></div>
+      <div class="hero-scrim"></div><div class="hero-tint a"></div><div class="hero-tint b"></div>
       <div class="hero-chip" id="heroChip"><i></i><span id="chipTxt">確認中</span></div>
       <div class="credit hero-credit" id="heroCredit">外観　食べログの投稿写真</div>
       <div class="hero-txt t0" data-i="0">
@@ -922,9 +939,25 @@ footer strong{color:var(--gold)}
     }
     if (act !== lastCr){ lastCr = act; heroCredit.textContent = CREDITS[act]; }
     if (cur !== lastSeg){ lastSeg = cur; [].forEach.call(hero.querySelectorAll(".seg-b"), function(b, k){ if (k === cur) b.setAttribute("aria-current", "true"); else b.removeAttribute("aria-current"); }); }
+    heroTint();
     chip.style.opacity = clamp(Math.abs(wrapD(0)) * 2 - .6).toFixed(3);
   }
   var lastSeg = -1;
+  /* the surroundings follow the photo: one dark colour taken from each dish, mixed while the photos slide */
+  var TINT = ["#2b0f26", "#3d2110", "#2e2412", "#471d0c", "#33300f", "#47150c"], tints = [].slice.call(hero.querySelectorAll(".hero-tint")), themeM = document.querySelector('meta[name="theme-color"]');
+  var tintNow = "", barsNow = "", navOver = null;
+  function heroTint(){
+    var f = ((pos % HN) + HN) % HN, i = Math.floor(f), c = mix(TINT[i], TINT[(i + 1) % HN], f - i);
+    if (c === tintNow) return;
+    tintNow = c; tints.forEach(function(e){ e.style.color = c; });
+    barsFx();
+  }
+  function barsFx(){
+    var c = document.documentElement.classList.contains("menu-on") ? "#2a0c0f" : navOver === false ? "#fbf4e6" : tintNow || TINT[0];
+    if (c === barsNow) return; barsNow = c;
+    document.documentElement.style.backgroundColor = c; document.body.style.backgroundColor = c;
+    if (themeM) themeM.setAttribute("content", c);
+  }
   function heroGo(n){ from = pos; to = n; if (wrapI(n) !== cur){ cur = wrapI(n); dwellT = 0; } if (reduce){ pos = ((n % HN) + HN) % HN; moveT = -1; heroDraw(); } else { moveT = 0; heroWake(); } }
   function heroLoop(t){
     hRaf = 0;
@@ -942,7 +975,7 @@ footer strong{color:var(--gold)}
   }
   function heroWake(){ if (!hRaf){ lastT = 0; hRaf = requestAnimationFrame(heroLoop); } }
   function heroFx(){}
-  function heroSize(){ heroStick.style.setProperty("--ho", Math.round(hero.getBoundingClientRect().top + window.scrollY) + "px"); }
+  function heroSize(){ hero.style.setProperty("--ho", document.querySelector(".demo-strip").offsetHeight + $("gnav").offsetHeight + "px"); }
   heroSize(); window.addEventListener("resize", heroSize); window.addEventListener("load", heroSize);
   function heroPlayUi(){ playBtn.classList.toggle("paused", userPaused); playBtn.setAttribute("aria-label", userPaused ? "自動再生を始める" : "自動再生を止める"); }
   playBtn.addEventListener("click", function(){ userPaused = !userPaused; heroPlayUi(); heroDraw(); heroWake(); });
@@ -1151,6 +1184,9 @@ footer strong{color:var(--gold)}
   /* ---------- nav progress ---------- */
   var gnav = $("gnav");
   function chromeFx(){
+    var over = hero.getBoundingClientRect().bottom > gnav.offsetHeight;
+    if (over !== navOver){ navOver = over; gnav.classList.toggle("over", over); barsFx(); }
+    gnav.classList.toggle("moved", window.scrollY > 12);
     var max = document.documentElement.scrollHeight - window.innerHeight;
     gnav.style.setProperty("--prog", (max > 0 ? clamp(window.scrollY / max) : 0).toFixed(4));
   }
@@ -1251,6 +1287,7 @@ footer strong{color:var(--gold)}
         root.style.overflow = ""; document.body.style.paddingRight = "";
         if (lenis) lenis.start();
       }
+      root.classList.toggle("menu-on", on); barsFx();
       np.classList.toggle("open", on); bt.setAttribute("aria-expanded", String(on));
       rest.forEach(function(e){ e.inert = on; });
       if (on) cl.focus({preventScroll: true}); else if (back) bt.focus({preventScroll: true});
